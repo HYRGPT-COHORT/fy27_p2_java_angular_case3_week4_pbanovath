@@ -1,0 +1,50 @@
+<div class="layout">
+  <aside class="sidebar" [class.collapsed]="collapsed()">
+    <button
+      type="button"
+      class="collapse-toggle"
+      (click)="toggleSidebar()"
+      [attr.aria-expanded]="!collapsed()"
+      aria-label="Toggle sidebar"
+      title="Toggle sidebar"
+    >
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+    </button>
+
+    <div class="profile">
+      <img [src]="user()?.profile" alt="" onerror="this.style.visibility='hidden'" />
+      <div class="label">
+        <div class="name">{{ user()?.name }}</div>
+        <div class="email">{{ user()?.email }}</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value">{{ issueCount() }}</div>
+        <div class="label">Issues Assigned</div>
+      </div>
+    </div>
+
+    <button class="logout-btn" (click)="logout()" title="Logout">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M16 17l5-5-5-5M21 12H9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      <span class="label">Logout</span>
+    </button>
+  </aside>
+
+  <div class="content">
+    <app-header
+      title="Issue Tracking System"
+      [searchTerm]="searchState.searchTerm()"
+      (searchTermChange)="searchState.setSearchTerm($event)"
+    ></app-header>
+    <div class="main">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

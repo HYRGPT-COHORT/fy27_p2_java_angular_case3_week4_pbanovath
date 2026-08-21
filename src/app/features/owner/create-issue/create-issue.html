@@ -1,0 +1,104 @@
+<div class="form-card">
+  <h2>Create Issue</h2>
+
+  <div class="server-error" *ngIf="serverError()" role="alert">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+      <path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <span>{{ serverError() }}</span>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="grid">
+      <div class="field full">
+        <label for="summary">Summary</label>
+        <input id="summary" formControlName="summary" type="text" maxlength="150" />
+        <div class="error-text" *ngIf="f.summary.invalid && f.summary.touched">
+          <span *ngIf="f.summary.errors?.['required']">Summary is required.</span>
+          <span *ngIf="f.summary.errors?.['maxlength']">Max length is 150 characters.</span>
+          <span *ngIf="f.summary.errors?.['pattern']">Only letters, numbers and - / | . are allowed.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="type">Type</label>
+        <select id="type" formControlName="type">
+          <option value="" disabled>Select type</option>
+          <option *ngFor="let t of types" [value]="t">{{ t }}</option>
+        </select>
+        <div class="error-text" *ngIf="f.type.invalid && f.type.touched">Type is required.</div>
+      </div>
+
+      <div class="field">
+        <label for="projectId">Project</label>
+        <select id="projectId" formControlName="projectId">
+          <option value="" disabled>Select project</option>
+          <option *ngFor="let p of projects()" [value]="p.id">{{ p.projectName }}</option>
+        </select>
+        <div class="error-text" *ngIf="f.projectId.invalid && f.projectId.touched">Project is required.</div>
+      </div>
+
+      <div class="field full">
+        <label for="description">Description</label>
+        <textarea id="description" formControlName="description" rows="3" maxlength="500"></textarea>
+        <div class="error-text" *ngIf="f.description.invalid && f.description.touched">Max length is 500 characters.</div>
+      </div>
+
+      <div class="field">
+        <label for="priority">Priority</label>
+        <select id="priority" formControlName="priority">
+          <option value="" disabled>Select priority</option>
+          <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+        </select>
+        <div class="error-text" *ngIf="f.priority.invalid && f.priority.touched">Priority is required.</div>
+      </div>
+
+      <div class="field">
+        <label for="status">Status</label>
+        <select id="status" formControlName="status">
+          <option value="" disabled>Select status</option>
+          <option *ngFor="let s of statuses" [value]="s">{{ statusLabels[s] }}</option>
+        </select>
+        <div class="error-text" *ngIf="f.status.invalid && f.status.touched">Status is required.</div>
+      </div>
+
+      <div class="field">
+        <label for="assignee">Assignee</label>
+        <select id="assignee" formControlName="assignee">
+          <option value="" disabled>Select assignee</option>
+          <option *ngFor="let u of users()" [value]="u.userId">{{ u.name }}</option>
+        </select>
+        <div class="error-text" *ngIf="f.assignee.invalid && f.assignee.touched">Assignee is required.</div>
+      </div>
+
+      <div class="field">
+        <label for="tags">Tags</label>
+        <input id="tags" formControlName="tags" type="text" maxlength="100" />
+        <div class="error-text" *ngIf="f.tags.invalid && f.tags.touched">Max length is 100 characters.</div>
+      </div>
+
+      <div class="field">
+        <label for="storyPoint">Story Point</label>
+        <input id="storyPoint" formControlName="storyPoint" type="number" />
+        <div class="error-text" *ngIf="f.storyPoint.invalid && f.storyPoint.touched">
+          Story point must be a prime number.
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="sprint">Sprint</label>
+        <input id="sprint" formControlName="sprint" type="number" min="1" />
+        <div class="error-text" *ngIf="f.sprint.invalid && f.sprint.touched">Sprint must be a positive number.</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button type="submit" class="submit-btn" [disabled]="form.invalid || submitting()">
+        <span class="spinner" *ngIf="submitting()"></span>
+        {{ submitting() ? 'Creating...' : 'Create' }}
+      </button>
+      <button type="button" class="reset-btn" (click)="onReset()">Reset</button>
+    </div>
+  </form>
+</div>

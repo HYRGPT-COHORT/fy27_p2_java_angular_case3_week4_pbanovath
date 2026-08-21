@@ -1,0 +1,59 @@
+<ng-container *ngIf="issue() as iss">
+  <div class="breadcrumb"><a routerLink="/assignee/dashboard">Issue Board</a> / Issue Details</div>
+
+  <div class="detail-card">
+    <div class="detail-header">
+      <h2>{{ iss.summary }}</h2>
+      <div class="status-control">
+        <label for="statusSelect" class="visually-hidden">Status</label>
+        <select id="statusSelect" class="status-select" [ngModel]="selectedStatus()" (ngModelChange)="onStatusChange($event)">
+          <option *ngFor="let s of statuses" [value]="s">{{ statusLabels[s] }}</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <div class="label">Description</div>
+      <div>{{ iss.description }}</div>
+    </div>
+
+    <div class="detail-grid">
+      <div>
+        <div class="label">Type</div>
+        <div>{{ iss.type }}</div>
+      </div>
+      <div>
+        <div class="label">Priority</div>
+        <div><span class="priority-badge" [ngClass]="priorityClass">{{ iss.priority }}</span></div>
+      </div>
+      <div>
+        <div class="label">Sprint</div>
+        <div>{{ iss.sprint }}</div>
+      </div>
+      <div>
+        <div class="label">Story Points</div>
+        <div>{{ iss.storyPoint }}</div>
+      </div>
+    </div>
+
+    <div class="server-error" *ngIf="serverError()" role="alert">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+        <path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+      </svg>
+      <span>{{ serverError() }}</span>
+    </div>
+
+    <button class="save-btn" [disabled]="!statusChanged || saving()" (click)="saveUpdates()">
+      <span class="spinner" *ngIf="saving()"></span>
+      {{ saving() ? 'Saving...' : 'Save Updates' }}
+    </button>
+
+    <div class="success-text" *ngIf="saved()">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+        <path d="m5 13 4 4L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      Status updated successfully.
+    </div>
+  </div>
+</ng-container>

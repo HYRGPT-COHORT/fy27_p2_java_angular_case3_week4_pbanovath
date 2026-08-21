@@ -1,0 +1,127 @@
+.filters {
+  display: flex;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.filters select {
+  flex: 1 1 220px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.filters select:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+}
+
+.filters select:focus-visible {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: var(--focus-ring);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+}
+
+@media (max-width: 900px) {
+  .board {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+  }
+}
+
+.column {
+  background: var(--color-bg-page);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  min-height: 260px;
+  min-width: 0;
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: var(--space-2);
+  padding: var(--space-2);
+  border-bottom: 3px solid var(--color-border);
+}
+
+.column-header .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: var(--space-2);
+  background: var(--color-border);
+  vertical-align: middle;
+}
+
+.column-header.OPEN {
+  border-bottom-color: var(--color-error);
+}
+
+.column-header.OPEN .dot {
+  background: var(--color-error);
+}
+
+.column-header.IN_PROGRESS {
+  border-bottom-color: var(--color-warning);
+}
+
+.column-header.IN_PROGRESS .dot {
+  background: var(--color-warning);
+}
+
+.column-header.RESOLVED {
+  border-bottom-color: var(--color-secondary);
+}
+
+.column-header.RESOLVED .dot {
+  background: var(--color-secondary);
+}
+
+.column-header.CLOSED {
+  border-bottom-color: var(--color-primary);
+}
+
+.column-header.CLOSED .dot {
+  background: var(--color-primary);
+}
+
+.count-badge {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 1px 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.empty-column {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--space-5) 0;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+}

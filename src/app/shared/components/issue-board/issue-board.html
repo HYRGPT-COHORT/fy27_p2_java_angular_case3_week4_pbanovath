@@ -1,0 +1,29 @@
+<div class="filters">
+  <select name="assigneeFilter" [(ngModel)]="assigneeFilter">
+    <option value="">Filter by assignee</option>
+    <option *ngFor="let u of assigneeOptions" [value]="u.userId">{{ u.name }}</option>
+  </select>
+
+  <select name="priorityFilter" [(ngModel)]="priorityFilter">
+    <option value="">Filter by priority</option>
+    <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+  </select>
+</div>
+
+<div class="board">
+  <div class="column" *ngFor="let status of statuses">
+    <div class="column-header" [ngClass]="status">
+      <span><span class="dot" aria-hidden="true"></span>{{ statusLabels[status] }}</span>
+      <span class="count-badge">{{ columnIssues(status).length }}</span>
+    </div>
+
+    <div *ngIf="columnIssues(status).length === 0" class="empty-column">No issues</div>
+
+    <app-issue-card
+      *ngFor="let issue of columnIssues(status)"
+      [issue]="issue"
+      [assignee]="assigneeFor(issue)"
+      (click)="issueSelected.emit(issue)"
+    ></app-issue-card>
+  </div>
+</div>

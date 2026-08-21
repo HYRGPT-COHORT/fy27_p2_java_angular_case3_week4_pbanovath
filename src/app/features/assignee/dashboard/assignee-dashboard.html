@@ -1,0 +1,10 @@
+<div *ngIf="loading()" class="loading-state">
+  <span class="spinner-lg" aria-hidden="true"></span>
+  <span>Loading your issues...</span>
+</div>
+
+<ng-container *ngIf="!loading()">
+  <div *ngIf="loadError()" class="load-error">{{ loadError() }}</div>
+
+  <app-issue-board *ngIf="!loadError()" [issues]="visibleIssues()" [users]="users()" (issueSelected)="goToIssue($event)"></app-issue-board>
+</ng-container>

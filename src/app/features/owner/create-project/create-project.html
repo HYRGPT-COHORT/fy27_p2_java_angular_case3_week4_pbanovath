@@ -1,0 +1,49 @@
+<div class="form-card">
+  <h2>Create Project</h2>
+
+  <div class="server-error" *ngIf="serverError()" role="alert">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+      <path d="M12 8v5M12 16h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <span>{{ serverError() }}</span>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="field">
+      <label for="projectName">Project Name</label>
+      <input id="projectName" formControlName="projectName" type="text" placeholder="Enter project name" maxlength="150" />
+      <div class="error-text" *ngIf="f.projectName.invalid && f.projectName.touched">
+        <span *ngIf="f.projectName.errors?.['required']">Project name is required.</span>
+        <span *ngIf="f.projectName.errors?.['maxlength']">Max length is 150 characters.</span>
+        <span *ngIf="f.projectName.errors?.['pattern']">Only letters, numbers and - / | . are allowed.</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="field">
+        <label for="startDate">Project Start Date</label>
+        <input id="startDate" formControlName="startDate" type="date" />
+        <div class="error-text" *ngIf="f.startDate.invalid && f.startDate.touched">Start date is required.</div>
+      </div>
+
+      <div class="field">
+        <label for="endDate">Project End Date</label>
+        <input id="endDate" formControlName="endDate" type="date" />
+        <div class="error-text" *ngIf="f.endDate.invalid && f.endDate.touched">End date is required.</div>
+      </div>
+    </div>
+
+    <div class="error-text" *ngIf="form.errors?.['dateRange'] && f.endDate.touched">
+      End date cannot be earlier than start date.
+    </div>
+
+    <div class="btn-row">
+      <button type="submit" class="submit-btn" [disabled]="form.invalid || submitting()">
+        <span class="spinner" *ngIf="submitting()"></span>
+        {{ submitting() ? 'Creating...' : 'Create' }}
+      </button>
+      <button type="button" class="reset-btn" (click)="onReset()">Reset</button>
+    </div>
+  </form>
+</div>

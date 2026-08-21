@@ -1,0 +1,50 @@
+<div *ngIf="loading()" class="loading-state">
+  <span class="spinner-lg" aria-hidden="true"></span>
+  <span>Loading your projects...</span>
+</div>
+
+<ng-container *ngIf="!loading()">
+  <div *ngIf="loadError()" class="load-error">{{ loadError() }}</div>
+
+  <div *ngIf="!loadError() && projects().length === 0" class="no-projects">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+      <path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+    </svg>
+    <div>No projects Available !</div>
+    <a routerLink="/owner/create-project">Create Project</a>
+  </div>
+
+  <ng-container *ngIf="!loadError() && projects().length > 0">
+    <h2 class="dashboard-title">Project Dashboard</h2>
+    <div class="dashboard-header">
+      <div class="field-group">
+        <label for="project">Project Name</label>
+        <select id="project" [ngModel]="selectedProjectId()" (ngModelChange)="onProjectChange($event)">
+          <option value="" disabled>Select a project</option>
+          <option *ngFor="let p of projects()" [value]="p.id">{{ p.projectName }}</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label>Project Owner Name</label>
+        <span>{{ user()?.name ?? '' }}</span>
+      </div>
+
+      <div class="field-group">
+        <label>Start Date</label>
+        <span>{{ formatDate(selectedProject()?.startDate) }}</span>
+      </div>
+
+      <div class="field-group">
+        <label>End Date</label>
+        <span>{{ formatDate(selectedProject()?.endDate) }}</span>
+      </div>
+    </div>
+
+    <div *ngIf="!selectedProjectId()" class="no-projects">
+      <div>Select a project to view its issues.</div>
+    </div>
+
+    <app-issue-board *ngIf="selectedProjectId()" [issues]="visibleIssues()" [users]="users()" (issueSelected)="goToIssue($event)"></app-issue-board>
+  </ng-container>
+</ng-container>

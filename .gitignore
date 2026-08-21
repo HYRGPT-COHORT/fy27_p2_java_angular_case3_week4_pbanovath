@@ -1,0 +1,159 @@
+<<<<<<< HEAD
+### AL ###
+#Template for AL projects for Dynamics 365 Business Central
+#launch.json folder
+.vscode/
+#Cache folder
+.alcache/
+#Symbols folder
+.alpackages/
+#Snapshots folder
+.snapshots/
+#Testing Output folder
+.output/
+#Extension App-file
+*.app
+#Rapid Application Development File
+rad.json
+#Translation Base-file
+*.g.xlf
+#License-files
+*.bclicense
+*.flf
+#Test results file
+TestResults.xml
+<<<<<<< HEAD
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+ 
+=======
+# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
+
+>>>>>>> e7edae1 (initial commit)
+# Compiled output
+/dist
+/tmp
+/out-tsc
+/bazel-out
+<<<<<<< HEAD
+ 
+=======
+
+>>>>>>> e7edae1 (initial commit)
+# Node
+/node_modules
+npm-debug.log
+yarn-error.log
+<<<<<<< HEAD
+ 
+=======
+
+>>>>>>> e7edae1 (initial commit)
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+<<<<<<< HEAD
+ 
+=======
+
+>>>>>>> e7edae1 (initial commit)
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/*
+<<<<<<< HEAD
+ 
+=======
+
+>>>>>>> e7edae1 (initial commit)
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+<<<<<<< HEAD
+ 
+# System files
+.DS_Store
+Thumbs.db
+=======
+### AL ###
+#Template for AL projects for Dynamics 365 Business Central
+#launch.json folder
+.vscode/
+#Cache folder
+.alcache/
+#Symbols folder
+.alpackages/
+#Snapshots folder
+.snapshots/
+#Testing Output folder
+.output/
+#Extension App-file
+*.app
+#Rapid Application Development File
+rad.json
+#Translation Base-file
+*.g.xlf
+#License-files
+*.bclicense
+*.flf
+#Test results file
+TestResults.xml
+# Dependencies
+node_modules/
+ 
+# Angular build and cache output
+dist/
+.angular/
+.cache/
+ 
+# Test and coverage output
+coverage/
+ 
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+ 
+# Environment and local configuration
+.env
+.env.*
+!.env.example
+ 
+# IDE files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+ 
+# Operating system files
+.DS_Store
+Thumbs.db
+ 
+# Temporary files
+*.tmp
+*.temp
+>>>>>>> 5f8e1848e9bcf881b4bc47d8ad5bcd63605283a6
+=======
+
+# System files
+.DS_Store
+Thumbs.db
+>>>>>>> e7edae1 (initial commit)
